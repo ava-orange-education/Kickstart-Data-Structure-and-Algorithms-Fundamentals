@@ -1,0 +1,277 @@
+#include <iostream>
+using namespace std;
+
+struct Node {
+    int data;
+    Node* left;   // Pointer to left subtree
+    Node* right;  // Pointer to right subtree
+
+    // Constructor
+    Node(int value) {
+        data = value;
+        left = right = nullptr;
+    }
+};
+
+// Example: Creating a root node
+int main() {
+    Node* root = new Node(10);
+    root->left = new Node(20);
+    root->right = new Node(30);
+
+    cout << "Root Node: " << root->data << endl;
+    cout << "Left Child: " << root->left->data << endl;
+    cout << "Right Child: " << root->right->data << endl;
+
+    return 0;
+}
+
+
+
+#include <iostream>
+using namespace std;
+
+const int MAX_SIZE = 100;
+
+struct Node {
+    int data;
+    bool used;  // To check if the node position is occupied
+};
+
+int main() {
+    Node tree[MAX_SIZE];
+
+    // Initialize all nodes as unused
+    for (int i = 0; i < MAX_SIZE; i++) {
+        tree[i].used = false;
+    }
+
+    // Insert root node
+    tree[0].data = 10;
+    tree[0].used = true;
+
+    // Insert left and right children
+    tree[1].data = 20; tree[1].used = true;  // Left child of root
+    tree[2].data = 30; tree[2].used = true;  // Right child of root
+
+    cout << "Root Node: " << tree[0].data << endl;
+    cout << "Left Child: " << tree[1].data << endl;
+    cout << "Right Child: " << tree[2].data << endl;
+
+    return 0;
+}
+
+
+
+#include <iostream>
+using namespace std;
+
+// Structure of a binary tree node
+struct Node {
+    int data;      // Stores node value
+    Node* left;    // Pointer to left child
+    Node* right;   // Pointer to right child
+
+    // Constructor to initialize a node
+    Node(int value) {
+        data = value;
+        left = nullptr;
+        right = nullptr;
+    }
+};
+
+int main() {
+    // Creating the root node
+    Node* root = new Node(10);
+
+    // Adding child nodes
+    root->left = new Node(20);
+    root->right = new Node(30);
+
+    cout << "Root Node: " << root->data << endl;
+    cout << "Left Child: " << root->left->data << endl;
+    cout << "Right Child: " << root->right->data << endl;
+
+    return 0;
+}
+
+
+
+#include <iostream>
+using namespace std;
+
+struct Node {
+    int data;
+    Node* left;
+    Node* right;
+    Node(int val) : data(val), left(nullptr), right(nullptr) {}
+};
+
+void inorder(Node* root) {
+    if (root == nullptr) return;
+    inorder(root->left);             // L
+    cout << root->data << " ";       // N
+    inorder(root->right);            // R
+}
+
+int main() {
+    Node* root = new Node(6);
+    root->left = new Node(4);
+    root->right = new Node(8);
+    root->left->left = new Node(3);
+    root->left->right = new Node(5);
+
+    cout << "Inorder Traversal: ";
+    inorder(root);
+    return 0;
+}
+
+
+
+#include <queue>
+
+void levelOrder(Node* root) {
+    if (root == nullptr) return;
+    queue<Node*> q;
+    q.push(root);
+
+    while (!q.empty()) {
+        Node* current = q.front();
+        q.pop();
+
+        cout << current->data << " ";
+
+        if (current->left) q.push(current->left);
+        if (current->right) q.push(current->right);
+    }
+}
+
+
+
+#include <iostream>
+using namespace std;
+
+struct Node {
+    int data;
+    Node* left;
+    Node* right;
+};
+
+Node* createNode(int value) {
+    Node* newNode = new Node();
+    newNode->data = value;
+    newNode->left = newNode->right = nullptr;
+    return newNode;
+}
+
+Node* insert(Node* root, int value) {
+    if (root == nullptr) {
+        return createNode(value);
+    }
+    if (value < root->data)
+        root->left = insert(root->left, value);
+    else if (value > root->data)
+        root->right = insert(root->right, value);
+    return root;
+}
+
+
+
+#include <iostream>
+using namespace std;
+
+struct Node {
+    int data;
+    Node* left;
+    Node* right;
+    Node(int val) { data = val; left = right = nullptr; }
+};
+
+void inorder(Node* root) {
+    if (root != nullptr) {
+        inorder(root->left);      // Visit left subtree
+        cout << root->data << " "; // Visit root
+        inorder(root->right);     // Visit right subtree
+    }
+}
+
+int main() {
+    Node* root = new Node(10);
+    root->left = new Node(5);
+    root->right = new Node(15);
+    root->left->left = new Node(2);
+    root->left->right = new Node(7);
+    root->right->right = new Node(20);
+
+    cout << "Inorder Traversal: ";
+    inorder(root);
+    return 0;
+}
+
+
+
+#include <iostream>
+#include <stack>
+#include <cmath>
+#include <cctype>
+using namespace std;
+
+struct Node {
+    char data;
+    Node* left;
+    Node* right;
+    Node(char val) : data(val), left(nullptr), right(nullptr) {}
+};
+
+// Create expression tree from postfix
+Node* createExpressionTree(string postfix) {
+    stack<Node*> st;
+    for (char ch : postfix) {
+        Node* node = new Node(ch);
+        if (isalnum(ch)) {
+            st.push(node);
+        } else {
+            node->right = st.top(); st.pop();
+            node->left = st.top(); st.pop();
+            st.push(node);
+        }
+    }
+    return st.top();
+}
+
+// Evaluate expression tree
+float evaluate(Node* root) {
+    if (!root) return 0;
+    char ch = root->data;
+    if (isdigit(ch)) return ch - '0';
+    float leftVal = evaluate(root->left);
+    float rightVal = evaluate(root->right);
+    switch(ch) {
+        case '+': return leftVal + rightVal;
+        case '-': return leftVal - rightVal;
+        case '*': return leftVal * rightVal;
+        case '/': return leftVal / rightVal;
+        case '^': return pow(leftVal, rightVal);
+    }
+    return 0;
+}
+
+// Display tree
+void display(Node* root, int level=0) {
+    if (!root) return;
+    display(root->right, level + 1);
+    for (int i = 0; i < level; i++) cout << "    ";
+    cout << root->data << "\n";
+    display(root->left, level + 1);
+}
+
+int main() {
+    string postfix;
+    cout << "Enter postfix expression: ";
+    cin >> postfix;
+    Node* root = createExpressionTree(postfix);
+    cout << "Expression Tree:\n";
+    display(root);
+    cout << "Result = " << evaluate(root) << "\n";
+    return 0;
+}

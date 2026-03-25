@@ -1,0 +1,543 @@
+#include <iostream>
+using namespace std;
+int main() {
+    int arr[5] = {10, 20, 30, 40, 50};
+    cout << "Array elements and their memory addresses:" << endl;
+    for (int i = 0; i < 5; i++) {
+        cout << "arr[" << i << "] = " << arr[i]
+             << " at address " << &arr[i] << endl;
+    }
+    return 0;
+}
+
+
+#include <iostream>
+using namespace std;
+int main() {
+    // Declaration without initialization
+    int arr1[5];   // contains garbage values
+    // Declaration with initialization
+    int arr2[5] = {10, 20, 30, 40, 50};
+    // Partial initialization (remaining elements = 0)
+    int arr3[5] = {1, 2};   // {1, 2, 0, 0, 0}
+    // Implicit size from initializer
+    int arr4[] = {5, 10, 15};  // size = 3
+    // Accessing elements
+    cout << arr2[2] << endl; // Output: 30
+    return 0;
+}
+
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int arr[5] = {10, 20, 30, 40, 50};
+
+    // Accessing elements
+    cout << "Element at index 2: " << arr[2] << endl;
+
+    // Modifying element
+    arr[2] = 99;
+    cout << "Modified element at index 2: " << arr[2] << endl;
+
+    return 0;
+}
+
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int marks[5] = {70, 80, 65, 90, 85};
+
+    // Updating the 3rd element (index 2)
+    marks[2] = 75;
+
+    cout << "Updated marks: ";
+    for (int i = 0; i < 5; i++) {
+        cout << marks[i] << " ";
+    }
+    return 0;
+}
+
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int marks[3][3] = { {85, 90, 78}, 
+                        {88, 76, 92}, 
+                        {90, 85, 88} };
+
+    cout << "Marks of student 2 in subject 3: " << marks[1][2] << endl;
+    return 0;
+}
+
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int cube[2][2][2] = { { {1, 2}, {3, 4} }, 
+                          { {5, 6}, {7, 8} } };
+
+    cout << "Element at depth=1, row=0, col=1: " << cube[1][0][1] << endl;
+    return 0;
+}
+
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int arr[] = {10, 20, 30, 40, 50};
+    int n = 5;
+
+    cout << "Array elements: ";
+    for (int i = 0; i < n; i++) {
+        cout << arr[i] << " ";
+    }
+    return 0;
+}
+
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int arr[10] = {10, 20, 30, 40, 50};
+    int n = 5, pos = 2, x = 25;  // Insert 25 at index 2
+
+    for (int i = n; i > pos; i--) {
+        arr[i] = arr[i - 1];  // Shift elements right
+    }
+    arr[pos] = x;
+    n++;
+
+    cout << "Array after insertion: ";
+    for (int i = 0; i < n; i++) cout << arr[i] << " ";
+    return 0;
+}
+
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int arr[10] = {10, 20, 30, 40, 50};
+    int n = 5, pos = 2;  // Delete element at index 2
+
+    for (int i = pos; i < n - 1; i++) {
+        arr[i] = arr[i + 1];  // Shift left
+    }
+    n--;
+
+    cout << "Array after deletion: ";
+    for (int i = 0; i < n; i++) cout << arr[i] << " ";
+    return 0;
+}
+
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int arr[] = {10, 20, 30, 40, 50};
+    int n = 5, x = 30, pos = -1;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] == x) {
+            pos = i;
+            break;
+        }
+    }
+
+    if (pos != -1)
+        cout << "Element found at index " << pos;
+    else
+        cout << "Element not found";
+    return 0;
+}
+
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int arr[] = {50, 20, 40, 10, 30};
+    int n = 5;
+
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (arr[j] > arr[j + 1]) {
+                swap(arr[j], arr[j + 1]);
+            }
+        }
+    }
+
+    cout << "Array after bubble sort: ";
+    for (int i = 0; i < n; i++) cout << arr[i] << " ";
+    return 0;
+}
+
+
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    int arr[5] = {40, 10, 30, 20, 50};
+    sort(arr, arr + 5);
+
+    cout << "Sorted Array: ";
+    for (int i = 0; i < 5; i++) cout << arr[i] << " ";
+    return 0;
+}
+
+
+reverse(arr, arr + 5);
+
+int minVal = *min_element(arr, arr + 5);
+int maxVal = *max_element(arr, arr + 5);
+
+
+#include <numeric>
+int sum = accumulate(arr, arr + 5, 0);
+
+
+if (binary_search(arr, arr + 5, 30))
+    cout << "Element found!";
+else
+    cout << "Element not found!";
+
+
+
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    vector<int> arr = {2, 4, 6, 8, 10};
+    int n = arr.size();
+    vector<int> prefix(n);
+
+    prefix[0] = arr[0];
+    for (int i = 1; i < n; i++)
+        prefix[i] = prefix[i - 1] + arr[i];
+
+    int L = 1, R = 3;
+    int sum = prefix[R] - (L > 0 ? prefix[L - 1] : 0);
+    cout << "Sum from index " << L << " to " << R << " = " << sum;
+    return 0;
+}
+
+
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    vector<int> arr = {1, 3, 4, 5, 7, 10};
+    int target = 9;
+    int left = 0, right = arr.size() - 1;
+
+    while (left < right) {
+        int sum = arr[left] + arr[right];
+        if (sum == target) {
+            cout << "Pair found: " << arr[left] << ", " << arr[right];
+            return 0;
+        }
+        if (sum < target) left++;
+        else right--;
+    }
+    cout << "No pair found!";
+    return 0;
+}
+
+
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    vector<int> arr = {2, 1, 5, 1, 3, 2};
+    int k = 3, n = arr.size();
+    int window_sum = 0;
+
+    for (int i = 0; i < k; i++) window_sum += arr[i];
+    int max_sum = window_sum;
+
+    for (int i = k; i < n; i++) {
+        window_sum += arr[i] - arr[i - k];
+        max_sum = max(max_sum, window_sum);
+    }
+
+    cout << "Maximum sum of subarray of size " << k << " = " << max_sum;
+    return 0;
+}
+
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    char str1[] = "Hello";   // null-terminated string
+    cout << "String: " << str1 << endl;
+
+    // Accessing individual characters
+    cout << "First character: " << str1[0] << endl;
+    cout << "Last character before null: " << str1[4] << endl;
+
+    return 0;
+}
+
+
+
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+int main() {
+    char word[] = "Hello";
+    cout << "Length: " << strlen(word); // Output: 5
+}
+
+
+string word = "Hello";
+cout << word.length(); // Output: 5
+
+char str1[20] = "Hello";
+char str2[20];
+strcpy(str2, str1);   // Copy
+strcat(str1, "World"); // Concatenate
+
+
+string s1 = "Hello";
+string s2 = s1;  // Copy
+string s3 = s1 + " World"; // Concatenate 
+
+
+string text = "DataStructures";
+cout << text.substr(0, 4);  // Output: Data
+
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    char word[] = "Hello";
+    for (int i = 0; word[i] != '\0'; i++) {
+        cout << word[i] << " ";
+    }
+    return 0;
+}
+
+
+string word = "Hello";
+for (int i = 0; i < word.length(); i++) {
+    cout << word[i] << " ";
+}
+
+
+char text[] = "DSA";
+int i = 0;
+while (text[i] != '\0') {
+    cout << text[i];
+    i++;
+}
+
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    char word[6] = "Hello";  // Automatically adds '\0'
+    cout << word;            // Output: Hello
+    return 0;
+}
+
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string str = "Data Structures";
+    cout << "Length: " << str.length() << endl;
+    cout << "Size: " << str.size() << endl;
+    return 0;
+}
+
+
+string str = "Algorithms";
+cout << "Character at index 3: " << str.at(3);
+
+
+string str = "Coding";
+cout << str.front() << endl;  // Output: C
+cout << str.back() << endl;   // Output: g
+
+
+string s1 = "Hello";
+s1.append(" World");
+cout << s1 << endl;  // Output: Hello World
+
+string s2 = "Hi";
+s2 += " there!";
+cout << s2 << endl;  // Output: Hi there!
+
+string str = "Data Structures";
+str.insert(5, "and ");
+cout << str;  
+// Output: Data and Structures
+
+
+string str = "I love Java";
+str.replace(7, 4, "C++");
+cout << str;  
+// Output: I love C++
+
+
+string str = "Neural Networks";
+str.erase(6, 9);
+cout << str;  
+// Output: Neural
+
+
+string str = "Hello";
+str.clear();
+cout << str;  // Output: (empty string)
+
+
+string str = "Data";
+str.push_back('X');   // DataX
+str.pop_back();       // Data
+
+
+string str = "Artificial Intelligence";
+cout << str.substr(0, 10);  
+// Output: Artificial
+
+
+string str = "Machine Learning";
+cout << "Index: " << str.find("Learn");  
+// Output: 8
+
+
+string str = "abcabcabc";
+cout << str.rfind("abc");  
+// Output: 6
+
+
+string str = "hello world";
+cout << str.find_first_of("aeiou");   // Output: 1 (first vowel: e)
+cout << str.find_last_of("aeiou");    // Output: 7 (last vowel: o)
+
+
+string s1 = "apple", s2 = "banana";
+cout << s1.compare(s2);  
+// Output: Negative value (since "apple" < "banana")
+
+string str = "";
+if (str.empty())
+    cout << "String is empty!";
+
+
+string num = "123";
+int x = stoi(num);
+cout << x + 10;  
+// Output: 133
+
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string s = "Hello";
+    s[0] = 'Y';   // Modify in place
+    cout << s;    // Output: Yello
+    return 0;
+}
+
+
+#include <iostream>
+using namespace std;
+
+bool isPalindrome(string str) {
+    int left = 0, right = str.length() - 1;
+    while (left < right) {
+        if (str[left] != str[right]) return false;
+        left++;
+        right--;
+    }
+    return true;
+}
+
+int main() {
+    string s = "madam";
+    cout << (isPalindrome(s) ? "Palindrome" : "Not Palindrome");
+    return 0;
+}
+
+
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+bool isAnagram(string s1, string s2) {
+    if (s1.length() != s2.length()) return false;
+    sort(s1.begin(), s1.end());
+    sort(s2.begin(), s2.end());
+    return s1 == s2;
+}
+
+int main() {
+    cout << (isAnagram("listen", "silent") ? "Anagram" : "Not Anagram");
+    return 0;
+}
+
+
+#include <iostream>
+using namespace std;
+
+int substringSearch(string text, string pattern) {
+    int n = text.length(), m = pattern.length();
+    for (int i = 0; i <= n - m; i++) {
+        int j;
+        for (j = 0; j < m; j++)
+            if (text[i + j] != pattern[j]) break;
+        if (j == m) return i; // Match found
+    }
+    return -1;
+}
+
+int main() {
+    cout << substringSearch("datastructures", "struct");
+    return 0;
+}
+
+
+
+#include <iostream>
+#include <unordered_set>
+using namespace std;
+
+int longestUniqueSubstring(string s) {
+    unordered_set<char> seen;
+    int left = 0, maxLen = 0;
+    for (int right = 0; right < s.length(); right++) {
+        while (seen.count(s[right])) seen.erase(s[left++]);
+        seen.insert(s[right]);
+        maxLen = max(maxLen, right - left + 1);
+    }
+    return maxLen;
+}
+
+int main() {
+    cout << longestUniqueSubstring("abcabcbb"); // Output: 3
+    return 0;
+}
+
+

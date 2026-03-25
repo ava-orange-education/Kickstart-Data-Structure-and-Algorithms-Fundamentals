@@ -1,0 +1,296 @@
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    vector<pair<int,int>> graph[4];
+    graph[0].push_back({1,5}); // A -> B with weight 5
+    graph[0].push_back({2,3}); // A -> C with weight 3
+    graph[1].push_back({2,2}); // B -> C with weight 2
+    graph[3].push_back({2,4}); // D -> C with weight 4
+
+    for(int i = 0; i < 4; i++) {
+        cout << "Vertex " << i << " -> ";
+        for(auto &p : graph[i])
+            cout << "(" << p.first << "," << p.second << ") ";
+        cout << endl;
+    }
+}
+
+
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    int vertices = 3;
+    vector<vector<int>> adjMatrix(vertices, vector<int>(vertices, 0));
+
+    adjMatrix[0][1] = 1; // A -> B
+    adjMatrix[0][2] = 1; // A -> C
+    adjMatrix[1][2] = 1; // B -> C
+
+    cout << "Adjacency Matrix:\n";
+    for (auto &row : adjMatrix) {
+        for (int val : row)
+            cout << val << " ";
+        cout << endl;
+    }
+}
+
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    int vertices = 3;
+    vector<vector<int>> adjList(vertices);
+
+    adjList[0].push_back(1); // A -> B
+    adjList[0].push_back(2); // A -> C
+    adjList[1].push_back(2); // B -> C
+
+    cout << "Adjacency List:\n";
+    for (int i = 0; i < vertices; i++) {
+        cout << i << " -> ";
+        for (int v : adjList[i]) cout << v << " ";
+        cout << endl;
+    }
+}
+
+
+#include <iostream>
+#include <queue>
+#include <vector>
+using namespace std;
+
+void bfs(int start, vector<vector<int>>& adj) {
+    vector<bool> visited(adj.size(), false);
+    queue<int> q;
+    visited[start] = true;
+    q.push(start);
+
+    cout << "BFS Traversal: ";
+    while (!q.empty()) {
+        int node = q.front();
+        q.pop();
+        cout << node << " ";
+
+        for (int neighbor : adj[node]) {
+            if (!visited[neighbor]) {
+                visited[neighbor] = true;
+                q.push(neighbor);
+            }
+        }
+    }
+}
+
+int main() {
+    int vertices = 5;
+    vector<vector<int>> adj = {
+        {}, {2, 3}, {1, 4}, {1, 5}, {2}, {3}
+    };
+
+    bfs(1, adj);
+    return 0;
+}
+
+
+#include <iostream>
+#include <vector>
+using namespace std;
+
+void dfs(int node, vector<vector<int>>& adj, vector<bool>& visited) {
+    visited[node] = true;
+    cout << node << " ";
+
+    for (int neighbor : adj[node]) {
+        if (!visited[neighbor])
+            dfs(neighbor, adj, visited);
+    }
+}
+
+int main() {
+    int vertices = 5;
+    vector<vector<int>> adj = {
+        {}, {2, 3}, {1, 4}, {1, 5}, {2}, {3}
+    };
+
+    vector<bool> visited(vertices + 1, false);
+    cout << "DFS Traversal (Recursive): ";
+    dfs(1, adj, visited);
+
+    return 0;
+}
+
+
+#include <iostream>
+#include <stack>
+#include <vector>
+using namespace std;
+
+void dfsIterative(int start, vector<vector<int>>& adj) {
+    vector<bool> visited(adj.size(), false);
+    stack<int> s;
+    s.push(start);
+
+    cout << "DFS Traversal (Iterative): ";
+    while (!s.empty()) {
+        int node = s.top();
+        s.pop();
+
+        if (!visited[node]) {
+            visited[node] = true;
+            cout << node << " ";
+
+            for (int i = adj[node].size() - 1; i >= 0; i--) {
+                int neighbor = adj[node][i];
+                if (!visited[neighbor])
+                    s.push(neighbor);
+            }
+        }
+    }
+}
+
+int main() {
+    int vertices = 5;
+    vector<vector<int>> adj = {
+        {}, {2, 3}, {1, 4}, {1, 5}, {2}, {3}
+    };
+
+    dfsIterative(1, adj);
+    return 0;
+}
+
+
+#include <iostream>
+#include <vector>
+using namespace std;
+
+void dfs(vector<vector<char>>& grid, int r, int c) {
+    int rows = grid.size();
+    int cols = grid[0].size();
+    if (r < 0 || r >= rows || c < 0 || c >= cols || grid[r][c] == '0')
+        return;
+    
+    grid[r][c] = '0';  // Mark visited
+    
+    dfs(grid, r+1, c);
+    dfs(grid, r-1, c);
+    dfs(grid, r, c+1);
+    dfs(grid, r, c-1);
+}
+
+int numIslands(vector<vector<char>>& grid) {
+    int count = 0;
+    int rows = grid.size();
+    int cols = grid[0].size();
+    for (int r = 0; r < rows; r++) {
+        for (int c = 0; c < cols; c++) {
+            if (grid[r][c] == '1') {
+                dfs(grid, r, c);
+                count++;
+            }
+        }
+    }
+    return count;
+}
+
+int main() {
+    vector<vector<char>> grid = {
+        {'1','1','0','0','0'},
+        {'1','1','0','0','0'},
+        {'0','0','1','0','0'},
+        {'0','0','0','1','1'}
+    };
+    cout << "Number of islands: " << numIslands(grid) << endl;  // Output: 3
+}
+
+#include <iostream>
+#include <vector>
+#include <queue>
+using namespace std;
+
+bool isBipartite(vector<vector<int>>& graph) {
+    int n = graph.size();
+    vector<int> color(n, -1); // -1 indicates uncolored
+    
+    for (int i = 0; i < n; i++) {
+        if (color[i] == -1) {
+            queue<int> q;
+            q.push(i);
+            color[i] = 0;
+            
+            while (!q.empty()) {
+                int node = q.front();
+                q.pop();
+                
+                for (int neighbor : graph[node]) {
+                    if (color[neighbor] == -1) {
+                        color[neighbor] = 1 - color[node];
+                        q.push(neighbor);
+                    } else if (color[neighbor] == color[node]) {
+                        return false;
+                    }
+                }
+            }
+        }
+    }
+    return true;
+}
+
+int main() {
+    vector<vector<int>> graph = {
+        {1, 3},
+        {0, 2},
+        {1, 3},
+        {0, 2}
+    };
+    cout << "Is bipartite: " << (isBipartite(graph) ? "True" : "False") << endl; // Output: True
+}
+
+#include <iostream>
+#include <vector>
+#include <unordered_map>
+using namespace std;
+
+class Node {
+public:
+    int val;
+    vector<Node*> neighbors;
+    Node(int _val) : val(_val) {}
+};
+
+Node* cloneGraph(Node* node, unordered_map<Node*, Node*>& visited) {
+    if (!node) return nullptr;
+    if (visited.find(node) != visited.end()) return visited[node];
+
+    Node* clone = new Node(node->val);
+    visited[node] = clone;
+
+    for (Node* neighbor : node->neighbors) {
+        clone->neighbors.push_back(cloneGraph(neighbor, visited));
+    }
+    return clone;
+}
+
+Node* cloneGraph(Node* node) {
+    unordered_map<Node*, Node*> visited;
+    return cloneGraph(node, visited);
+}
+
+// Example Usage
+int main() {
+    Node* node1 = new Node(1);
+    Node* node2 = new Node(2);
+    Node* node3 = new Node(3);
+    node1->neighbors = {node2, node3};
+    node2->neighbors = {node1, node3};
+    node3->neighbors = {node1, node2};
+
+    Node* cloned_node = cloneGraph(node1);
+    cout << cloned_node->val << endl; // Output: 1
+}
+
+
+

@@ -1,0 +1,264 @@
+#include <iostream>
+#include <vector>
+#include <queue>
+#include <climits>
+using namespace std;
+
+void dijkstra(int n, vector<vector<pair<int,int>>>& adj, int src) {
+    vector<int> dist(n, INT_MAX);
+    dist[src] = 0;
+
+    priority_queue<pair<int,int>, vector<pair<int,int>>, greater<pair<int,int>>> pq;
+    pq.push({0, src});
+
+    while (!pq.empty()) {
+        int d = pq.top().first;
+        int u = pq.top().second;
+        pq.pop();
+
+        if (d > dist[u]) continue;
+
+        for (auto [v, w] : adj[u]) {
+            if (dist[v] > dist[u] + w) {
+                dist[v] = dist[u] + w;
+                pq.push({dist[v], v});
+            }
+        }
+    }
+
+    cout << "Vertex  Distance from Source\n";
+    for (int i = 0; i < n; i++)
+        cout << i << "\t" << dist[i] << "\n";
+}
+
+int main() {
+    int n = 5;
+    vector<vector<pair<int,int>>> adj(n);
+    adj[0] = {{1, 10}, {2, 3}};
+    adj[1] = {{2, 1}, {3, 2}};
+    adj[2] = {{1, 4}, {3, 8}, {4, 2}};
+    adj[3] = {{4, 7}};
+    adj[4] = {{3, 9}};
+    dijkstra(n, adj, 0);
+    return 0;
+}
+
+#include <iostream>
+#include <vector>
+#include <climits>
+using namespace std;
+
+struct Edge {
+    int u, v, w;
+};
+
+void bellmanFord(int n, vector<Edge>& edges, int src) {
+    vector<int> dist(n, INT_MAX);
+    dist[src] = 0;
+
+    // Relax edges |V| - 1 times
+    for (int i = 1; i < n; i++) {
+        for (auto &e : edges) {
+            if (dist[e.u] != INT_MAX && dist[e.u] + e.w < dist[e.v]) {
+                dist[e.v] = dist[e.u] + e.w;
+            }
+        }
+    }
+
+    // Check for negative weight cycle
+    for (auto &e : edges) {
+        if (dist[e.u] != INT_MAX && dist[e.u] + e.w < dist[e.v]) {
+            cout << "Graph contains a negative weight cycle\n";
+            return;
+        }
+    }
+
+    cout << "Vertex\tDistance from Source\n";
+    for (int i = 0; i < n; i++)
+        cout << i << "\t" << dist[i] << "\n";
+}
+
+int main() {
+    int n = 5;
+    vector<Edge> edges = {
+        {0, 1, 6}, {0, 2, 7}, {1, 2, 8}, {1, 3, 5},
+        {1, 4, -4}, {2, 3, -3}, {2, 4, 9},
+        {3, 1, -2}, {4, 0, 2}, {4, 3, 7}
+    };
+    bellmanFord(n, edges, 0);
+    return 0;
+}
+
+#include <iostream>
+#include <vector>
+#include <queue>
+#include <climits>
+using namespace std;
+
+void primMST(int n, vector<vector<pair<int,int>>>& adj) {
+    vector<int> key(n, INT_MAX);  // Minimum weight to connect each vertex
+    vector<bool> inMST(n, false); // Whether vertex is included in MST
+    key[0] = 0;
+
+    // Min-heap to pick smallest key vertex
+    priority_queue<pair<int,int>, vector<pair<int,int>>, greater<pair<int,int>>> pq;
+    pq.push({0, 0});
+
+    int totalWeight = 0;
+
+    while (!pq.empty()) {
+        int u = pq.top().second;
+        pq.pop();
+
+        if (inMST[u]) continue;
+        inMST[u] = true;
+        totalWeight += key[u];
+
+        for (auto [v, w] : adj[u]) {
+            if (!inMST[v] && w < key[v]) {
+                key[v] = w;
+                pq.push({key[v], v});
+            }
+        }
+    }
+
+    cout << "Total weight of MST: " << totalWeight << endl;
+}
+
+int main() {
+    int n = 5;
+    vector<vector<pair<int,int>>> adj(n);
+
+    adj[0] = {{1, 2}, {3, 6}};
+    adj[1] = {{0, 2}, {2, 3}, {3, 8}, {4, 5}};
+    adj[2] = {{1, 3}, {4, 7}};
+    adj[3] = {{0, 6}, {1, 8}, {4, 9}};
+    adj[4] = {{1, 5}, {2, 7}, {3, 9}};
+
+    primMST(n, adj);
+    return 0;
+}
+
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+// Disjoint Set Union (Union-Find)
+struct DSU {
+    vector<int> parent, rank;
+    DSU(int n) {
+        parent.resize(n);
+        rank.resize(n, 0);
+        for (int i = 0; i < n; i++) parent[i] = i;
+    }
+
+    int find(int x) {
+        if (parent[x] != x)
+            parent[x] = find(parent[x]); // Path compression
+        return parent[x];
+    }
+
+    void unite(int x, int y) {
+        int rootX = find(x);
+        int rootY = find(y);
+        if (rootX != rootY) {
+            if (rank[rootX] < rank[rootY]) swap(rootX, rootY);
+            parent[rootY] = rootX;
+            if (rank[rootX] == rank[rootY]) rank[rootX]++;
+        }
+    }
+};
+
+struct Edge {
+    int u, v, w;
+};
+
+bool compare(Edge a, Edge b) {
+    return a.w < b.w;
+}
+
+void kruskalMST(int n, vector<Edge>& edges) {
+    sort(edges.begin(), edges.end(), compare);
+    DSU dsu(n);
+    int totalWeight = 0;
+
+    cout << "Edges in MST:\n";
+    for (auto &edge : edges) {
+        if (dsu.find(edge.u) != dsu.find(edge.v)) {
+            cout << edge.u << " - " << edge.v << " : " << edge.w << endl;
+            totalWeight += edge.w;
+            dsu.unite(edge.u, edge.v);
+        }
+    }
+
+    cout << "Total weight of MST: " << totalWeight << endl;
+}
+
+int main() {
+    int n = 4;
+    vector<Edge> edges = {
+        {0, 1, 1}, {1, 3, 2}, {0, 3, 3}, {0, 2, 4}, {2, 3, 5}
+    };
+
+    kruskalMST(n, edges);
+    return 0;
+}
+
+#include <iostream>
+#include <vector>
+using namespace std;
+
+class DSU {
+    vector<int> parent, rank;
+public:
+    DSU(int n) {
+        parent.resize(n);
+        rank.resize(n, 0);
+        for (int i = 0; i < n; i++)
+            parent[i] = i;
+    }
+
+    int find(int x) {
+        if (parent[x] != x)
+            parent[x] = find(parent[x]); // Path Compression
+        return parent[x];
+    }
+
+    void unionSet(int x, int y) {
+        int rootX = find(x);
+        int rootY = find(y);
+
+        if (rootX != rootY) {
+            if (rank[rootX] < rank[rootY])
+                parent[rootX] = rootY;
+            else if (rank[rootX] > rank[rootY])
+                parent[rootY] = rootX;
+            else {
+                parent[rootY] = rootX;
+                rank[rootX]++;
+            }
+        }
+    }
+};
+
+// Cycle detection using DSU
+bool hasCycle(int n, vector<pair<int, int>>& edges) {
+    DSU dsu(n);
+    for (auto edge : edges) {
+        int u = edge.first, v = edge.second;
+        if (dsu.find(u) == dsu.find(v))
+            return true; // Cycle detected
+        dsu.unionSet(u, v);
+    }
+    return false;
+}
+
+int main() {
+    vector<pair<int, int>> edges = {{0, 1}, {1, 2}, {2, 0}};
+    cout << (hasCycle(3, edges) ? "Cycle Detected" : "No Cycle");
+    return 0;
+}
+
+
+

@@ -1,0 +1,20 @@
+int marks[5] = {88, 76, 90, 85, 92};
+cout << marks[2]; // Outputs 90
+
+
+#include <iostream>
+using namespace std;
+ 
+int main() {
+    cout << "Welcome to Data Structures and Algorithms!" << endl;
+    return 0;
+}
+
+
+#include <iostream>
+using namespace std;
+ 
+int main() {
+    cout << "Hello, World!";
+    return 0;
+}

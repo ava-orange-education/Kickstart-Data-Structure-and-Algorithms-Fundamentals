@@ -1,0 +1,530 @@
+#include <iostream>
+using namespace std;
+
+int hashFunction(int key, int tableSize) {
+    return key % tableSize;
+}
+
+int main() {
+    int key = 12345;
+    int tableSize = 100;
+    cout << "Hash index: " << hashFunction(key, tableSize) << endl;
+    return 0;
+}
+
+
+
+#include <iostream>
+#include <list>
+#include <vector>
+using namespace std;
+
+class HashTable {
+    int size;
+    vector<list<pair<int, string>>> table; // index -> list of key-value pairs
+
+public:
+    HashTable(int s) : size(s), table(s) {}
+
+    int hashFunction(int key) {
+        return key % size;
+    }
+
+    void insert(int key, string value) {
+        int index = hashFunction(key);
+        table[index].push_back({key, value});
+    }
+
+    string search(int key) {
+        int index = hashFunction(key);
+        for (auto &p : table[index]) {
+            if (p.first == key) return p.second;
+        }
+        return "Not Found";
+    }
+};
+
+int main() {
+    HashTable ht(5);
+    ht.insert(101, "A");
+    ht.insert(111, "B");
+    cout << ht.search(101) << endl;  // Output: A
+    cout << ht.search(111) << endl;  // Output: B
+}
+
+
+
+#include <iostream>
+using namespace std;
+
+class HashTable {
+    int size;
+    int* table;
+
+public:
+    HashTable(int n) {
+        size = n;
+        table = new int[size];
+        for (int i = 0; i < size; i++) table[i] = -1; // -1 means empty
+    }
+
+    int hashFunction(int key) { return key % size; }
+
+    void insert(int key) {
+        int index = hashFunction(key);
+        int start = index;
+        while (table[index] != -1) {
+            index = (index + 1) % size; // linear probing
+            if (index == start) return; // table full
+        }
+        table[index] = key;
+    }
+
+    void display() {
+        for (int i = 0; i < size; i++)
+            cout << i << " --> " << table[i] << endl;
+    }
+};
+
+int main() {
+    HashTable ht(5);
+    ht.insert(10);
+    ht.insert(15);
+    ht.insert(20);
+    ht.insert(7);
+    ht.display();
+}
+
+
+
+#include <iostream>
+using namespace std;
+
+class HashTable {
+    int size;
+    int* table;
+
+public:
+    HashTable(int n) {
+        size = n;
+        table = new int[size];
+        for (int i = 0; i < size; i++) table[i] = -1;
+    }
+
+    int hashFunction(int key) { return key % size; }
+
+    void insert(int key) {
+        int index = hashFunction(key);
+        int i = 0;
+        while (table[(index + i*i) % size] != -1) i++;
+        table[(index + i*i) % size] = key;
+    }
+
+    void display() {
+        for (int i = 0; i < size; i++)
+            cout << i << " --> " << table[i] << endl;
+    }
+};
+
+int main() {
+    HashTable ht(7);
+    ht.insert(10);
+    ht.insert(17);
+    ht.insert(24);
+    ht.display();
+}
+
+
+
+#include <iostream>
+using namespace std;
+
+class HashTable {
+    int size;
+    int* table;
+
+public:
+    HashTable(int n) {
+        size = n;
+        table = new int[size];
+        for(int i=0;i<size;i++) table[i]=-1;
+    }
+
+    int hash1(int key) { return key % size; }
+    int hash2(int key) { return 5 - (key % 5); } // step size
+
+    void insert(int key){
+        int i=0;
+        int index;
+        while(true){
+            index = (hash1(key) + i*hash2(key)) % size;
+            if(table[index]==-1){
+                table[index] = key;
+                break;
+            }
+            i++;
+        }
+    }
+
+    void display(){
+        for(int i=0;i<size;i++)
+            cout << i << " --> " << table[i] << endl;
+    }
+};
+
+int main(){
+    HashTable ht(7);
+    ht.insert(10);
+    ht.insert(17);
+    ht.insert(24);
+    ht.display();
+}
+
+
+
+#include <iostream>
+#include <list>
+#include <vector>
+using namespace std;
+
+class HashTable {
+    int size;
+    int numElements;
+    vector<list<pair<int, string>>> table;
+
+public:
+    HashTable(int s) : size(s), numElements(0), table(s) {}
+
+    int hashFunction(int key) { return key % size; }
+
+    void insert(int key, string value) {
+        double loadFactor = (double)(numElements + 1) / size;
+        if (loadFactor > 0.7) rehash();
+
+        int index = hashFunction(key);
+        table[index].push_back({key, value});
+        numElements++;
+    }
+
+    void rehash() {
+        vector<list<pair<int, string>>> oldTable = table;
+        size = size * 2 + 1; // new size
+        table.clear();
+        table.resize(size);
+        numElements = 0;
+
+        for (auto &chain : oldTable)
+            for (auto &p : chain)
+                insert(p.first, p.second);
+
+        cout << "Rehashing done. New table size: " << size << endl;
+    }
+
+    void display() {
+        for (int i = 0; i < size; i++) {
+            cout << i << " --> ";
+            for (auto &p : table[i])
+                cout << "(" << p.first << "," << p.second << ") ";
+            cout << endl;
+        }
+    }
+};
+
+int main() {
+    HashTable ht(3);
+    ht.insert(10, "A");
+    ht.insert(11, "B");
+    ht.insert(12, "C");  // triggers rehash
+    ht.insert(13, "D");
+    ht.display();
+}
+
+
+
+#include <iostream>
+#include <list>
+#include <vector>
+using namespace std;
+
+class HashTable {
+    int size;
+    int numElements;
+    vector<list<pair<int, string>>> table;
+
+public:
+    HashTable(int s) : size(s), numElements(0), table(s) {}
+
+    int hashFunction(int key) { return key % size; }
+
+    void insert(int key, string value) {
+        double loadFactor = (double)(numElements + 1) / size;
+        if (loadFactor > 0.7) {
+            rehash();
+        }
+        int index = hashFunction(key);
+        table[index].push_back({key, value});
+        numElements++;
+    }
+
+    void rehash() {
+        vector<list<pair<int, string>>> oldTable = table;
+        size = size * 2 + 1;  // new size (prefer prime)
+        table.clear();
+        table.resize(size);
+        numElements = 0;
+
+        for (auto &chain : oldTable) {
+            for (auto &p : chain) {
+                insert(p.first, p.second);  // reinsert existing elements
+            }
+        }
+        cout << "Rehashing done. New table size: " << size << endl;
+    }
+
+    void display() {
+        for (int i = 0; i < size; i++) {
+            cout << i << " --> ";
+            for (auto &p : table[i]) {
+                cout << "(" << p.first << "," << p.second << ") ";
+            }
+            cout << endl;
+        }
+    }
+};
+
+int main() {
+    HashTable ht(3);
+    ht.insert(10, "A");
+    ht.insert(11, "B");
+    ht.insert(12, "C");  // triggers rehash
+    ht.insert(13, "D");
+    ht.display();
+}
+
+
+
+#include <iostream>
+#include <unordered_map>
+using namespace std;
+
+int main() {
+    unordered_map<int, string> umap;
+
+    // Insert elements
+    umap[101] = "Alice";
+    umap[102] = "Bob";
+    umap.insert({103, "Charlie"});
+
+    // Access element
+    cout << "Key 102 maps to " << umap[102] << endl;
+
+    // Iterate through elements
+    for (auto &pair : umap) {
+        cout << pair.first << " -> " << pair.second << endl;
+    }
+
+    // Check existence
+    if (umap.find(101) != umap.end())
+        cout << "Key 101 exists" << endl;
+}
+
+
+
+#include <unordered_map>
+#include <iostream>
+using namespace std;
+
+int main() {
+    unordered_map<int, string> umap;
+    umap[101] = "Alice";
+    umap[102] = "Bob";
+
+    cout << "Key 101 maps to " << umap[101] << endl;
+
+    for (auto &p : umap)
+        cout << p.first << " -> " << p.second << endl;
+}
+
+
+
+#include <iostream>
+#include <unordered_map>
+using namespace std;
+
+int main() {
+    string text = "hello world hello";
+    unordered_map<string, int> freq;
+
+    for (int i = 0; i < text.size(); i++) {
+        if (text[i] != ' ') {
+            string ch(1, text[i]);
+            freq[ch]++;
+        }
+    }
+
+    for (auto &p : freq) {
+        cout << p.first << " : " << p.second << endl;
+    }
+}
+
+
+
+#include <iostream>
+#include <unordered_map>
+#include <vector>
+using namespace std;
+
+int main() {
+    vector<int> nums = {1, 2, 3, 2, 4, 1};
+    unordered_map<int, bool> seen;
+
+    for (int num : nums) {
+        if (seen[num])
+            cout << "Duplicate: " << num << endl;
+        else
+            seen[num] = true;
+    }
+}
+
+
+
+#include <iostream>
+#include <unordered_map>
+using namespace std;
+
+unordered_map<int, int> cache;
+
+int fibonacci(int n) {
+    if (cache.find(n) != cache.end())
+        return cache[n];
+    if (n <= 1)
+        return n;
+    cache[n] = fibonacci(n-1) + fibonacci(n-2);
+    return cache[n];
+}
+
+int main() {
+    cout << fibonacci(10) << endl;  // Output: 55
+}
+
+
+
+#include <iostream>
+#include <unordered_map>
+#include <string>
+using namespace std;
+
+struct User {
+    string name;
+    string email;
+};
+
+int main() {
+    unordered_map<int, User> users;
+    users[101] = {"Alice", "alice@example.com"};
+    users[102] = {"Bob", "bob@example.com"};
+
+    cout << users[101].email << endl;  // Output: alice@example.com
+}
+
+
+
+#include <unordered_map>
+#include <iostream>
+using namespace std;
+
+struct PoorHash {
+    size_t operator()(int key) const {
+        return 0; // All keys map to same bucket → worst-case
+    }
+};
+
+int main() {
+    unordered_map<int, string, PoorHash> umap;
+    umap[1] = "A";
+    umap[2] = "B";
+
+    // Lookup becomes O(n) instead of O(1)
+    cout << umap[1] << endl;
+}
+
+
+
+#include <iostream>
+#include <unordered_map>
+#include <vector>
+using namespace std;
+
+vector<int> twoSum(vector<int>& nums, int target) {
+    unordered_map<int, int> hash;
+    for (int i = 0; i < nums.size(); i++) {
+        int complement = target - nums[i];
+        if (hash.find(complement) != hash.end())
+            return {hash[complement], i};
+        hash[nums[i]] = i;
+    }
+    return {};
+}
+
+int main() {
+    vector<int> nums = {2, 7, 11, 15};
+    int target = 9;
+    vector<int> result = twoSum(nums, target);
+    cout << result[0] << ", " << result[1] << endl;  // Output: 0, 1
+}
+
+
+
+#include <iostream>
+#include <vector>
+#include <unordered_map>
+#include <algorithm>
+using namespace std;
+
+vector<vector<string>> groupAnagrams(vector<string>& strs) {
+    unordered_map<string, vector<string>> hash;
+    for (auto &s : strs) {
+        string key = s;
+        sort(key.begin(), key.end());
+        hash[key].push_back(s);
+    }
+
+    vector<vector<string>> result;
+    for (auto &p : hash)
+        result.push_back(p.second);
+    return result;
+}
+
+int main() {
+    vector<string> strs = {"eat", "tea", "tan", "ate", "nat", "bat"};
+    auto groups = groupAnagrams(strs);
+    for (auto &group : groups) {
+        for (auto &word : group)
+            cout << word << " ";
+        cout << endl;
+    }
+}
+
+
+
+#include <iostream>
+#include <unordered_map>
+#include <string>
+using namespace std;
+
+int lengthOfLongestSubstring(string s) {
+    unordered_map<char, int> hash;
+    int left = 0, max_len = 0;
+    for (int right = 0; right < s.size(); right++) {
+        if (hash.find(s[right]) != hash.end())
+            left = max(hash[s[right]] + 1, left);
+        hash[s[right]] = right;
+        max_len = max(max_len, right - left + 1);
+    }
+    return max_len;
+}
+
+int main() {
+    string s = "abcabcbb";
+    cout << lengthOfLongestSubstring(s) << endl;  // Output: 3
+}
